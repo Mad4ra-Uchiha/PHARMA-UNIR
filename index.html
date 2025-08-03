@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Aprende sobre Medicamentos Comunes en Colombia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500&display=swap');
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #181c2f 0%, #232946 100%);
+            font-family: 'Roboto', Arial, sans-serif;
+            color: #e0e6f7;
+            min-height: 100vh;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            width: 240px;
+            background: linear-gradient(160deg, #181c2f 60%, #232946 100%);
+            color: #fff;
+            padding: 40px 0 0 0;
+            box-shadow: 4px 0 24px #0006;
+            z-index: 10;
+            border-right: 2px solid #2d325a;
+        }
+        .sidebar h2 {
+            font-family: 'Orbitron', Arial, sans-serif;
+            font-size: 1.3em;
+            margin: 0 0 36px 36px;
+            letter-spacing: 2px;
+            color: #00fff7;
+            text-shadow: 0 0 8px #00fff766;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0 0 0 36px;
+            margin: 0;
+        }
+        .sidebar li {
+            margin-bottom: 22px;
+            font-size: 1.08em;
+            cursor: pointer;
+            transition: color 0.2s, text-shadow 0.2s;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .sidebar li.active, .sidebar li:hover {
+            color: #00fff7;
+            font-weight: bold;
+            text-shadow: 0 0 8px #00fff799;
+        }
+        .sidebar li.active::before, .sidebar li:hover::before {
+            content: '';
+            position: absolute;
+            left: -18px;
+            top: 7px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00fff7;
+            box-shadow: 0 0 8px #00fff7cc;
+        }
+        .container {
+            margin-left: 260px;
+            max-width: 900px;
+            padding: 48px 40px 40px 40px;
+            background: rgba(35,41,70,0.15);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px #0004;
+            min-height: 100vh;
+        }
+        h1 {
+            font-family: 'Orbitron', Arial, sans-serif;
+            color: #00fff7;
+            font-size: 2.5em;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px #00fff744;
+        }
+        .grupo {
+            margin-bottom: 30px;
+        }
+        .grupo h2 {
+            font-family: 'Orbitron', Arial, sans-serif;
+            color: #00fff7;
+            text-shadow: 0 0 8px #00fff744;
+        }
+        .grupo p {
+            color: #b8c1ec;
+        }
+        .medicamento {
+            background: linear-gradient(120deg, #232946 80%, #181c2f 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 32px #00fff71a, 0 1.5px 0 #00fff733 inset;
+            padding: 36px 32px 28px 32px;
+            margin-bottom: 36px;
+            animation: fadeIn 0.5s;
+            border: 1.5px solid #00fff733;
+            position: relative;
+            overflow: hidden;
+        }
+        .medicamento::after {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 120px; height: 120px;
+            background: radial-gradient(circle, #00fff733 0%, transparent 80%);
+            pointer-events: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: none;}
+        }
+        .medicamento h3 {
+            font-family: 'Orbitron', Arial, sans-serif;
+            color: #00fff7;
+            margin-top: 0;
+            font-size: 1.5em;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px #00fff744;
+        }
+        .medicamento ul {
+            padding-left: 22px;
+            margin-bottom: 20px;
+        }
+        .medicamento li {
+            margin-bottom: 8px;
+            font-size: 1.05em;
+            color: #e0e6f7;
+        }
+        .medicamento li strong {
+            color: #00fff7;
+            font-weight: 500;
+        }
+        .pregunta {
+            margin: 22px 0 12px 0;
+            background: rgba(0,255,247,0.07);
+            border-radius: 10px;
+            padding: 16px 18px;
+            border: 1px solid #00fff722;
+            box-shadow: 0 0 8px #00fff71a inset;
+        }
+        .pregunta p {
+            margin: 0 0 10px 0;
+            font-weight: 500;
+            color: #00fff7;
+            font-family: 'Orbitron', Arial, sans-serif;
+            letter-spacing: 1px;
+        }
+        label {
+            cursor: pointer;
+            font-size: 1.05em;
+            color: #e0e6f7;
+            transition: color 0.2s;
+        }
+        label:hover {
+            color: #00fff7;
+        }
+        input[type="radio"] {
+            accent-color: #00fff7;
+            margin-right: 6px;
+        }
+        button {
+            padding: 12px 32px;
+            background: linear-gradient(90deg, #00fff7 60%, #00b3ff 100%);
+            color: #232946;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.08em;
+            font-family: 'Orbitron', Arial, sans-serif;
+            font-weight: bold;
+            margin-top: 22px;
+            cursor: pointer;
+            box-shadow: 0 2px 12px #00fff733;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            letter-spacing: 1px;
+        }
+        button:disabled {
+            background: #2d325a;
+            color: #b8c1ec;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        #siguiente {
+            float: right;
+            margin-top: 12px;
+        }
+        .correcto {
+            color: #00ffae;
+            font-weight: bold;
+            text-shadow: 0 0 8px #00ffae88;
+        }
+        .incorrecto {
+            color: #ff3c6f;
+            font-weight: bold;
+            text-shadow: 0 0 8px #ff3c6f88;
+        }
+        /* Futuristic glowing border for focus */
+        input[type="radio"]:focus + label,
+        button:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #00fff7, 0 0 12px #00fff799;
+        }
+        ::selection {
+            background: #00fff7;
+            color: #232946;
+        }
+        @media (max-width: 900px) {
+            .container { margin-left: 0; }
+            .sidebar { position: static; width: 100%; box-shadow: none; border-right: none; border-bottom: 2px solid #2d325a;}
+        }
+        @media (max-width: 600px) {
+            .container { padding: 18px; border-radius: 0; }
+            .medicamento { padding: 16px 8px; }
+            .sidebar { padding: 12px 0 0 0; }
+            .sidebar h2 { margin-left: 12px; }
+            .sidebar ul { padding-left: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>Grupos</h2>
+    <ul id="grupos-lista"></ul>
+</div>
+<div class="container">
+    <h1>Medicamentos más comunes en pharmaunir <span style="font-size:0.7em; color:#b8c1ec;">:v</span></h1>
+    <p style="color:#b8c1ec; margin-bottom:34px;">Aprende sobre los medicamentos más usados, su función, molécula, mecanismo de acción, dosis, presentaciones y más. Responde correctamente el cuestionario para avanzar.</p>
+    <div id="contenido"></div>
+</div>
+<script>
+const datos = [
+    {
+        grupo: "Analgésicos",
+        descripcion: "Medicamentos para aliviar el dolor.",
+        medicamentos: [
+            {
+                nombre: "Acetaminofén",
+                molecula: " (acetaminofén)",
+                uso: "Alivio de dolor leve a moderado y fiebre.",
+                dosis: "Adultos: 500-1000 mg cada 6-8 horas. Máximo 2g/día.",
+                presentaciones: "Tabletas, jarabe, gotas, supositorios.",
+                mecanismo: "Inhibe la síntesis de prostaglandinas en el sistema nervioso central.",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es la dosis máxima diaria de Acetaminofen en adultos?",
+                        opciones: ["2g", "4g", "6g"],
+                        respuesta: "4g"
+                    },
+                    {
+                        pregunta: "¿Para qué se usa principalmente el Acetaminofen?",
+                        opciones: ["Antibiótico", "Analgésico y antipirético", "Antihistamínico"],
+                        respuesta: "Analgésico y antipirético"
+                    }
+                ]
+            },
+            {
+                nombre: "Ibuprofeno",
+                molecula: "Ibuprofeno",
+                uso: "Dolor leve a moderado, fiebre, inflamación.",
+                dosis: "Adultos: 400-600 mg cada 6-8 horas. Máximo 2.4g/día.",
+                presentaciones: "Tabletas, suspensión oral.",
+                mecanismo: "Inhibe la enzima COX, reduciendo prostaglandinas (efecto antiinflamatorio y analgésico).",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es el principal efecto adverso gastrointestinal del ibuprofeno?",
+                        opciones: ["Úlcera gástrica", "Somnolencia", "Hipertensión"],
+                        respuesta: "Úlcera gástrica"
+                    },
+                    {
+                        pregunta: "¿A qué grupo pertenece el ibuprofeno?",
+                        opciones: ["Antibióticos", "Analgésicos", "Antihipertensivos"],
+                        respuesta: "Analgésicos"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        grupo: "Antibióticos",
+        descripcion: "Medicamentos para tratar infecciones bacterianas.",
+        medicamentos: [
+            {
+                nombre: "Amoxicilina",
+                molecula: "Amoxicilina",
+                uso: "Infecciones respiratorias, urinarias, de piel.",
+                dosis: "Adultos: 500 mg cada 8 horas.",
+                presentaciones: "Tabletas, cápsulas, suspensión oral.",
+                mecanismo: "Inhibe la síntesis de la pared celular bacteriana.",
+                preguntas: [
+                    {
+                        pregunta: "¿Para qué tipo de infecciones se usa la amoxicilina?",
+                        opciones: ["Virales", "Bacterianas", "Fúngicas"],
+                        respuesta: "Bacterianas"
+                    },
+                    {
+                        pregunta: "¿Cuál es la dosis usual de amoxicilina en adultos?",
+                        opciones: ["250 mg cada 12h", "500 mg cada 8h", "1g cada 24h"],
+                        respuesta: "500 mg cada 8h"
+                    }
+                ]
+            },
+            {
+                nombre: "Ciprofloxacina",
+                molecula: "Ciprofloxacina",
+                uso: "Infecciones urinarias, gastrointestinales, respiratorias.",
+                dosis: "Adultos: 500 mg cada 12 horas.",
+                presentaciones: "Tabletas, suspensión, gotas oftálmicas.",
+                mecanismo: "Inhibe la ADN girasa bacteriana.",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es el mecanismo de acción de la ciprofloxacina?",
+                        opciones: ["Inhibe síntesis de proteínas", "Inhibe ADN girasa", "Inhibe síntesis de pared celular"],
+                        respuesta: "Inhibe ADN girasa"
+                    },
+                    {
+                        pregunta: "¿En qué presentación NO se encuentra la ciprofloxacina?",
+                        opciones: ["Tabletas", "Gotas óticas", "Inhalador"],
+                        respuesta: "Inhalador"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        grupo: "Antihistamínicos",
+        descripcion: "Medicamentos para alergias.",
+        medicamentos: [
+            {
+                nombre: "Loratadina",
+                molecula: "Loratadina",
+                uso: "Alergias, rinitis, urticaria.",
+                dosis: "Adultos: 10 mg una vez al día.",
+                presentaciones: "Tabletas, jarabe.",
+                mecanismo: "Bloquea los receptores H1 de histamina.",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es la dosis diaria recomendada de loratadina en adultos?",
+                        opciones: ["5 mg", "10 mg", "20 mg"],
+                        respuesta: "10 mg"
+                    },
+                    {
+                        pregunta: "¿Para qué se usa la loratadina?",
+                        opciones: ["Dolor", "Alergias", "Hipertensión"],
+                        respuesta: "Alergias"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        grupo: "Protectores gástricos",
+        descripcion: "Medicamentos para proteger el estómago.",
+        medicamentos: [
+            {
+                nombre: "Omeprazol",
+                molecula: "Omeprazol",
+                uso: "Gastritis, úlcera gástrica, reflujo.",
+                dosis: "Adultos: 20-40 mg al día.",
+                presentaciones: "Cápsulas, tabletas.",
+                mecanismo: "Inhibe la bomba de protones H+/K+ ATPasa en células parietales gástricas.",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es el mecanismo de acción del omeprazol?",
+                        opciones: ["Bloquea receptores H2", "Inhibe bomba de protones", "Aumenta secreción gástrica"],
+                        respuesta: "Inhibe bomba de protones"
+                    },
+                    {
+                        pregunta: "¿Cuál es la dosis usual de omeprazol en adultos?",
+                        opciones: ["10 mg", "20-40 mg", "80 mg"],
+                        respuesta: "20-40 mg"
+                    }
+                ]
+            },
+            {
+                nombre: "Esomeprazol",
+                molecula: "Esomeprazol",
+                uso: "Reflujo gastroesofágico, úlcera gástrica.",
+                dosis: "Adultos: 20-40 mg al día.",
+                presentaciones: "Cápsulas, tabletas.",
+                mecanismo: "Inhibe la bomba de protones H+/K+ ATPasa.",
+                preguntas: [
+                    {
+                        pregunta: "¿Para qué se usa el esomeprazol?",
+                        opciones: ["Hipertensión", "Reflujo gastroesofágico", "Alergias"],
+                        respuesta: "Reflujo gastroesofágico"
+                    },
+                    {
+                        pregunta: "¿A qué grupo pertenece el esomeprazol?",
+                        opciones: ["Antibióticos", "Protectores gástricos", "Analgésicos"],
+                        respuesta: "Protectores gástricos"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        grupo: "Antihipertensivos",
+        descripcion: "Medicamentos para controlar la presión arterial.",
+        medicamentos: [
+            {
+                nombre: "Enalapril",
+                molecula: "Enalapril",
+                uso: "Hipertensión arterial, insuficiencia cardíaca.",
+                dosis: "Adultos: 5-20 mg al día.",
+                presentaciones: "Tabletas.",
+                mecanismo: "Inhibe la enzima convertidora de angiotensina (ECA).",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es el mecanismo de acción del enalapril?",
+                        opciones: ["Bloquea receptores beta", "Inhibe ECA", "Aumenta frecuencia cardíaca"],
+                        respuesta: "Inhibe ECA"
+                    },
+                    {
+                        pregunta: "¿Para qué se usa el enalapril?",
+                        opciones: ["Hipertensión", "Alergias", "Dolor"],
+                        respuesta: "Hipertensión"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        grupo: "Antidiabéticos",
+        descripcion: "Medicamentos para controlar la diabetes.",
+        medicamentos: [
+            {
+                nombre: "Metformina",
+                molecula: "Metformina",
+                uso: "Diabetes mellitus tipo 2.",
+                dosis: "Adultos: 500-850 mg 2-3 veces al día.",
+                presentaciones: "Tabletas.",
+                mecanismo: "Disminuye la producción hepática de glucosa y mejora la sensibilidad a la insulina.",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es el principal uso de la metformina?",
+                        opciones: ["Hipertensión", "Diabetes tipo 2", "Alergias"],
+                        respuesta: "Diabetes tipo 2"
+                    },
+                    {
+                        pregunta: "¿Cómo actúa la metformina?",
+                        opciones: ["Aumenta secreción de insulina", "Disminuye producción hepática de glucosa", "Inhibe absorción de grasas"],
+                        respuesta: "Disminuye producción hepática de glucosa"
+                    }
+                ]
+            }
+        ]
+    }
+];
+
+let grupoActual = 0;
+let medicamentoActual = 0;
+
+function renderSidebar() {
+    const ul = document.getElementById('grupos-lista');
+    ul.innerHTML = '';
+    datos.forEach((g, idx) => {
+        const li = document.createElement('li');
+        li.textContent = g.grupo;
+        li.className = idx === grupoActual ? 'active' : '';
+        li.onclick = () => {
+            if (idx < grupoActual) {
+                grupoActual = idx;
+                medicamentoActual = 0;
+                mostrarGrupo();
+                renderSidebar();
+            }
+        };
+        ul.appendChild(li);
+    });
+}
+
+function mostrarGrupo() {
+    renderSidebar();
+    const cont = document.getElementById('contenido');
+    cont.innerHTML = '';
+    if (grupoActual >= datos.length) {
+        cont.innerHTML = "<h2 style='color:#00fff7;text-shadow:0 0 12px #00fff799;'>¡Felicidades! Has completado todos los grupos de medicamentos.</h2>";
+        return;
+    }
+    const grupo = datos[grupoActual];
+    const divGrupo = document.createElement('div');
+    divGrupo.className = 'grupo';
+    divGrupo.innerHTML = `<h2>${grupo.grupo}</h2><p>${grupo.descripcion}</p>`;
+    cont.appendChild(divGrupo);
+    mostrarMedicamento();
+}
+
+function mostrarMedicamento() {
+    const grupo = datos[grupoActual];
+    if (medicamentoActual >= grupo.medicamentos.length) {
+        grupoActual++;
+        medicamentoActual = 0;
+        mostrarGrupo();
+        return;
+    }
+    const med = grupo.medicamentos[medicamentoActual];
+    const cont = document.getElementById('contenido');
+    const divMed = document.createElement('div');
+    divMed.className = 'medicamento visible';
+    divMed.innerHTML = `
+        <h3>${med.nombre}</h3>
+        <ul>
+            <li><strong>Molécula:</strong> ${med.molecula}</li>
+            <li><strong>Uso:</strong> ${med.uso}</li>
+            <li><strong>Dosis:</strong> ${med.dosis}</li>
+            <li><strong>Presentaciones:</strong> ${med.presentaciones}</li>
+            <li><strong>Mecanismo de acción:</strong> ${med.mecanismo}</li>
+        </ul>
+        <div id="preguntas"></div>
+        <div id="feedback"></div>
+        <button id="siguiente" style="display:none;">Siguiente medicamento</button>
+    `;
+    cont.appendChild(divMed);
+    mostrarPreguntas(med.preguntas);
+}
+
+function mostrarPreguntas(preguntas) {
+    const divPreg = document.getElementById('preguntas');
+    divPreg.innerHTML = '';
+    preguntas.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'pregunta';
+        div.innerHTML = `<p>${p.pregunta}</p>`;
+        p.opciones.forEach(op => {
+            const id = `preg${idx}_${op}`;
+            div.innerHTML += `
+                <label>
+                    <input type="radio" name="preg${idx}" value="${op}" id="${id}"> ${op}
+                </label><br>
+            `;
+        });
+        divPreg.appendChild(div);
+    });
+    const btn = document.createElement('button');
+    btn.textContent = "Verificar respuestas";
+    btn.onclick = () => verificarRespuestas(preguntas);
+    divPreg.appendChild(btn);
+}
+
+function verificarRespuestas(preguntas) {
+    let correctas = 0;
+    let feedback = '';
+    preguntas.forEach((p, idx) => {
+        const radios = document.getElementsByName(`preg${idx}`);
+        let seleccionada = null;
+        for (const r of radios) {
+            if (r.checked) seleccionada = r.value;
+        }
+        if (seleccionada === p.respuesta) {
+            correctas++;
+            feedback += `<p class="correcto">Pregunta ${idx+1}: ¡Correcto!</p>`;
+        } else {
+            feedback += `<p class="incorrecto">Pregunta ${idx+1}: Incorrecto. Respuesta correcta: <b>${p.respuesta}</b></p>`;
+        }
+    });
+    const divFeedback = document.getElementById('feedback');
+    divFeedback.innerHTML = feedback;
+    if (correctas === preguntas.length) {
+        document.getElementById('siguiente').style.display = 'inline-block';
+        document.getElementById('siguiente').onclick = () => {
+            medicamentoActual++;
+            mostrarGrupo();
+        };
+    } else {
+        document.getElementById('siguiente').style.display = 'none';
+    }
+}
+
+renderSidebar();
+mostrarGrupo();
+</script>
+</body>
+</html>
