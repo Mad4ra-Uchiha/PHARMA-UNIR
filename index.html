@@ -196,7 +196,6 @@
             font-weight: bold;
             text-shadow: 0 0 8px #ff3c6f88;
         }
-        /* Futuristic glowing border for focus */
         input[type="radio"]:focus + label,
         button:focus {
             outline: none;
@@ -217,15 +216,82 @@
             .sidebar h2 { margin-left: 12px; }
             .sidebar ul { padding-left: 12px; }
         }
+        /* Login overlay styles */
+        #login-overlay {
+            position: fixed;
+            z-index: 10000;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(24,28,47,0.97);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #login-box {
+            background: #232946;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px #00fff744;
+            padding: 44px 36px 36px 36px;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #login-box h2 {
+            font-family: 'Orbitron', Arial, sans-serif;
+            color: #00fff7;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px #00fff744;
+        }
+        #login-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1.5px solid #00fff733;
+            background: #181c2f;
+            color: #e0e6f7;
+            font-size: 1.08em;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+        #login-box button {
+            width: 100%;
+            margin-top: 0;
+        }
+        #login-error {
+            color: #ff3c6f;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+        #welcome-message {
+            font-family: 'Orbitron', Arial, sans-serif;
+            color: #00fff7;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px #00fff744;
+        }
     </style>
 </head>
 <body>
-<div class="sidebar">
+<div id="login-overlay">
+    <div id="login-box">
+        <h2>Iniciar Sesión</h2>
+        <div id="login-error"></div>
+        <input type="text" id="login-usuario" placeholder="Usuario" autocomplete="username" />
+        <input type="password" id="login-password" placeholder="Contraseña" autocomplete="current-password" />
+        <button id="login-btn">Ingresar</button>
+    </div>
+</div>
+<div class="sidebar" style="display:none;">
     <h2>Grupos</h2>
     <ul id="grupos-lista"></ul>
 </div>
-<div class="container">
-    <h6>Medicamentos más comunes en pharmaunir <span style="font-size:0.7em; color:#b8c1ec;">:v</span></h6>
+<div class="container" style="display:none;">
+    <div id="welcome-message" style="display:none;">WELCOME JEFFERSON RODRIGUEZ</div>
+    <h1>Medicamentos más comunes en pharmaunir <span style="font-size:0.7em; color:#b8c1ec;">:v</span></h1>
     <p style="color:#b8c1ec; margin-bottom:34px;">Aprende sobre los medicamentos más usados, su función, molécula, mecanismo de acción, dosis, presentaciones y más. Responde correctamente el cuestionario para avanzar.</p>
     <div id="contenido"></div>
 </div>
@@ -236,42 +302,62 @@ const datos = [
         descripcion: "Medicamentos para aliviar el dolor.",
         medicamentos: [
             {
-                nombre: "Acetaminofén",
-                molecula: " (acetaminofén)",
-                uso: "Alivio de dolor leve a moderado y fiebre.",
-                dosis: "Adultos: 500-1000 mg cada 6-8 horas. Máximo 2g/día.",
-                presentaciones: "Tabletas, jarabe, gotas.",
-                mecanismo: "Inhibe la síntesis de prostaglandinas en el sistema nervioso central.",
+                nombre: "Tramadol",
+                molecula: "Tramadol",
+                uso: "Dolor moderado a severo.",
+                dosis: "Adultos: 50-100 mg cada 4-6 horas. Máximo 400 mg/día.",
+                presentaciones: "Tabletas, cápsulas, gotas, solución inyectable.",
+                mecanismo: "Agonista opioide débil y modulador de la recaptación de serotonina y noradrenalina.",
                 preguntas: [
                     {
-                        pregunta: "¿Cuál es la dosis máxima diaria de Acetaminofen en adultos?",
-                        opciones: ["2g", "4g", "6g"],
-                        respuesta: "2g"
+                        pregunta: "¿Cuál es la dosis máxima diaria de tramadol en adultos?",
+                        opciones: ["200 mg", "400 mg", "600 mg"],
+                        respuesta: "400 mg"
                     },
                     {
-                        pregunta: "¿Para qué se usa principalmente el Acetaminofen?",
-                        opciones: ["Antibiótico", "Analgésico y antipirético", "Antihistamínico"],
-                        respuesta: "Analgésico y antipirético"
+                        pregunta: "¿A qué grupo pertenece el tramadol?",
+                        opciones: ["Antibióticos", "Analgésicos", "Antihistamínicos"],
+                        respuesta: "Analgésicos"
                     }
                 ]
             },
             {
-                nombre: "Ibuprofeno",
-                molecula: "Ibuprofeno",
-                uso: "Dolor leve a moderado, fiebre, inflamación.",
-                dosis: "Adultos: 400-600 mg cada 6-8 horas. Máximo 2.4g/día.",
-                presentaciones: "Tabletas, suspensión oral.",
+                nombre: "Diclofenaco",
+                molecula: "Diclofenaco sódico",
+                uso: "Dolor e inflamación en trastornos musculoesqueléticos.",
+                dosis: "Adultos: 50 mg cada 8-12 horas. Máximo 150 mg/día.",
+                presentaciones: "Tabletas, gel, solución inyectable.",
                 mecanismo: "Inhibe la enzima COX, reduciendo prostaglandinas (efecto antiinflamatorio y analgésico).",
                 preguntas: [
                     {
-                        pregunta: "¿Cuál es el principal efecto adverso gastrointestinal del ibuprofeno?",
+                        pregunta: "¿Cuál es el principal efecto adverso gastrointestinal del diclofenaco?",
                         opciones: ["Úlcera gástrica", "Somnolencia", "Hipertensión"],
                         respuesta: "Úlcera gástrica"
                     },
                     {
-                        pregunta: "¿A qué grupo pertenece el ibuprofeno?",
-                        opciones: ["Antibióticos", "Analgésicos", "Antihipertensivos"],
-                        respuesta: "Analgésicos"
+                        pregunta: "¿Cuál es la dosis máxima diaria de diclofenaco en adultos?",
+                        opciones: ["100 mg", "150 mg", "200 mg"],
+                        respuesta: "150 mg"
+                    }
+                ]
+            },
+            {
+                nombre: "Ketorolaco",
+                molecula: "Ketorolaco trometamina",
+                uso: "Dolor agudo moderado a severo.",
+                dosis: "Adultos: 10 mg cada 4-6 horas. Máximo 40 mg/día (oral).",
+                presentaciones: "Tabletas, solución inyectable, gotas oftálmicas.",
+                mecanismo: "Inhibe la síntesis de prostaglandinas por bloqueo de la COX.",
+                preguntas: [
+                    {
+                        pregunta: "¿Cuál es la dosis máxima diaria de ketorolaco por vía oral en adultos?",
+                        opciones: ["20 mg", "40 mg", "60 mg"],
+                        respuesta: "40 mg"
+                    },
+                    {
+                        pregunta: "¿Para qué se utiliza principalmente el ketorolaco?",
+                        opciones: ["Alergias", "Dolor agudo", "Hipertensión"],
+                        respuesta: "Dolor agudo"
                     }
                 ]
             }
@@ -452,6 +538,32 @@ const datos = [
 let grupoActual = 0;
 let medicamentoActual = 0;
 
+// Login logic
+document.getElementById('login-btn').onclick = function() {
+    const usuario = document.getElementById('login-usuario').value.trim().toLowerCase();
+    const password = document.getElementById('login-password').value.trim();
+    const errorDiv = document.getElementById('login-error');
+    if (usuario === 'jefferson rodriguez' && password === '1034661487') {
+        document.getElementById('login-overlay').style.display = 'none';
+        document.querySelector('.sidebar').style.display = '';
+        document.querySelector('.container').style.display = '';
+        document.getElementById('welcome-message').style.display = '';
+        setTimeout(() => {
+            document.getElementById('welcome-message').style.display = 'none';
+        }, 2500);
+        renderSidebar();
+        mostrarGrupo();
+    } else {
+        errorDiv.textContent = "Usuario o contraseña incorrectos.";
+    }
+};
+document.getElementById('login-password').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') document.getElementById('login-btn').click();
+});
+document.getElementById('login-usuario').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') document.getElementById('login-btn').click();
+});
+
 function renderSidebar() {
     const ul = document.getElementById('grupos-lista');
     ul.innerHTML = '';
@@ -567,10 +679,6 @@ function verificarRespuestas(preguntas) {
         document.getElementById('siguiente').style.display = 'none';
     }
 }
-
-renderSidebar();
-mostrarGrupo();
 </script>
 </body>
-
 </html>
